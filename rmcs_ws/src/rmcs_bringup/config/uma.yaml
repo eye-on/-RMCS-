@@ -1,0 +1,29 @@
+rmcs_executor:
+  ros__parameters:
+    update_rate: 1000.0
+    components:
+      - rmcs_core::umamesimie::uma_simulate::UmaSimulate -> uma_simulate
+      - rmcs_core::umamesimie::uma_simulate::Broadhelp -> broadcast_help
+
+      - rmcs_core::broadcaster::ValueBroadcaster -> value_broadcaster
+
+uma_simulate:
+  ros__parameters:
+    speed: 1403
+    stamina: 800
+    power: 1201
+    root: 616
+    intelligence: 1250
+    ground_adaptation_level: 0
+    distance_adaptation_level: 1
+    encounter_mode: 1
+    track_length: 1600.0
+
+value_broadcaster:
+  ros__parameters:
+    forward_list:
+      - /umamesimie/uma/Hp_remain
+      - /umamesimie/uma/completion_length
+      - /umamesimie/uma/velocity_output
+
+
